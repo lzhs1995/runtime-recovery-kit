@@ -16,6 +16,8 @@ The documents are platform independent. The terminal function requires Bash or Z
 
 ## Terminal input-mode recovery
 
+[Watch the recovery demo](https://www.youtube.com/watch?v=S-13Qtys5m4) to see how a scratch terminal reports its cursor and focus-event modes before and after reset, then read the package diagnostic.
+
 At an interactive shell prompt after the affected program has returned terminal control, run from this directory:
 
 ```sh
