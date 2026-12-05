@@ -9,7 +9,6 @@
 [![Synthetic recovery checks](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml)
 ![Python 3.11 · 3.14 in CI](https://img.shields.io/badge/Python-3.11_%C2%B7_3.14_in_CI-356484)
 ![Bash · Zsh](https://img.shields.io/badge/shell-Bash_%C2%B7_Zsh-555)
-![No license file](https://img.shields.io/badge/license-none_added-lightgrey)
 
 [English](README.md) · 繁體中文
 
