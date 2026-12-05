@@ -1,8 +1,22 @@
-<p align="center"><img src="assets/logo.svg" width="160" height="160" alt="Runtime Recovery Kit logo"></p>
+<div align="center">
+
+<img src="assets/logo.svg" width="160" height="160" alt="Runtime Recovery Kit logo">
 
 # Runtime Recovery Kit
 
-[繁體中文](README.zh-TW.md) · [Agent entry](AGENTS.md) · [Skill](SKILL.md) · [CI](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml)
+**Recovery notes and small tools for agent startup, tool discovery, terminal input modes and interrupted tasks: find the failed layer, keep the original task, verify the repair.**
+
+[![Synthetic recovery checks](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml)
+![Python 3.11 · 3.14 in CI](https://img.shields.io/badge/Python-3.11_%C2%B7_3.14_in_CI-356484)
+![Bash · Zsh](https://img.shields.io/badge/shell-Bash_%C2%B7_Zsh-555)
+
+English · [繁體中文](README.zh-TW.md)
+
+[Watch the demo](#demo) · [Start](#start) · [Diagnose and verify](#diagnose-and-verify) · [Verification](#verification)
+
+</div>
+
+[Agent entry](AGENTS.md) · [Skill](SKILL.md)
 
 Practical recovery notes for agent startup, tool discovery, terminal input modes and interrupted tasks. Diagnose the failed layer, retain the original task and verify the actual operation after a repair.
 
@@ -10,11 +24,18 @@ This kit contains portable Markdown, terminal recovery functions and adapters, a
 
 ## Start
 
-Get the complete repository from [lzhs1995/runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit). Ask your agent to read `AGENTS.md` and `SKILL.md`; they link the same workflow for Codex, Claude Code, Gemini CLI and other Markdown-capable agents. Automatic discovery differs by client. There is no installer.
+Get the complete repository from [lzhs1995/runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit). Ask your agent to read `AGENTS.md` and `SKILL.md`; they link the same workflow for Codex, Claude Code, Gemini CLI and other Markdown-capable agents. Automatic discovery differs by client. There is no installer. The skill in `SKILL.md` is named `agent-toolchain-recovery`, not after the repository.
+
+> Read AGENTS.md and SKILL.md in my runtime-recovery-kit checkout. My terminal lost its cursor after an agent crashed: tell me which recovery layer to check first and the exact command, and do not send anything into another agent's input.
 
 The documents are platform independent. The terminal function requires Bash or Zsh and a compatible terminal emulator; the command uses Bash and the optional prompt hook uses Zsh. The observer requires POSIX Python and a Codex version with the matching native lock contract; see [writer observation](references/writer-observation.md). Native Windows is outside these scripts' scope. macOS signing and native applications require separate tools.
 
 ## Terminal input-mode recovery
+
+<a id="demo"></a>
+
+<a href="https://www.youtube.com/watch?v=S-13Qtys5m4"><img src="https://i.ytimg.com/vi/S-13Qtys5m4/maxresdefault.jpg" alt="Watch the recovery demo" width="560"></a>
+<br><sub>Runtime Recovery Kit: verifying that a terminal has recovered (1:24) · English / 繁體中文 captions</sub>
 
 [Watch the recovery demo](https://www.youtube.com/watch?v=S-13Qtys5m4) to see how a scratch terminal reports its cursor and focus-event modes before and after reset, then read the package diagnostic.
 
@@ -47,7 +68,7 @@ A configuration file parsing, a tool being installed, a client loading it and a 
 
 The original function and observer remain byte-for-byte unchanged. Their 11 synthetic tests and fixed-commit CI evidence remain the baseline. Two terminal adapters change only the function source path to a package-relative path. Separate adapter tests cover relocated directories, non-TTY silence, command errors, prompt-hook deduplication and exit-status preservation; see [the fixture boundaries](references/validation.md). These tests use pipes and temporary directories, with no live history, real terminal reset, client, application or model. Run `python3 -B -m unittest discover -s tests -v` from the root.
 
-The [GitHub Actions workflow](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml) runs the fixture suite on Linux/macOS with Python 3.11/3.14. Follow the workflow link for the actual results of each commit.
+The [GitHub Actions workflow](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml) runs the fixture suite on Linux/macOS with Python 3.11/3.14. Follow the workflow link for the actual results of each commit. On 2026-12-05, at `41f9106`, the Python suite ran 75 tests and the Node fixtures ran 12 tests locally, all passing.
 
 No universal agent or native-platform support is claimed. The original modules had no license declaration; this edition adds no new license and redistributes no third-party binary.
 
@@ -62,3 +83,10 @@ The optional [startup launcher](references/toolchain-launch.md) runs the supplie
 ## DSH terminal adapter
 
 The optional [DSH adapter](references/dsh-adapter.md) starts an explicitly configured external DSH binary and profile. It retains the original session events, shutdown behavior and name-only handshake; Herdr reporting is disabled or configured through a private env view. The source survey's npm `0.2.1-rc.2` and wire `0.0.1` are separate static observations, not a real initialize result. No SDK, model/provider configuration or session is bundled. Run its new Node fixtures separately with `node --test tests/test_herdr_dsh.mjs`.
+
+## Related projects
+
+- [ccc](https://github.com/lzhs1995/ccc): continues stalled Codex or Claude Code sessions in the same terminal.
+- [agent-ops-skills-public](https://github.com/lzhs1995/agent-ops-skills-public): verified Baidu Netdisk transfers and bounded local disk maintenance.
+- [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration): evidence-bound handoffs between Codex and Claude Code in macOS terminals.
+- [cross-device-remote](https://github.com/lzhs1995/cross-device-remote): runs authorized work on a Windows PC from a Mac agent and brings back verified results.
