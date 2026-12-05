@@ -1,8 +1,23 @@
-<p align="center"><img src="assets/logo.svg" width="160" height="160" alt="Runtime Recovery Kit logo"></p>
+<div align="center">
+
+<img src="assets/logo.svg" width="160" height="160" alt="Runtime Recovery Kit logo">
 
 # Runtime Recovery Kit · Agent 恢復工具
 
-[English](README.md) · [Agent 入口](AGENTS.md) · [技能](SKILL.md) · [CI](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml)
+**agent 啟動、工具探索、終端輸入模式與任務中斷的恢復筆記和小工具：找出失敗的那一層、保留原任務、核驗修復。**
+
+[![Synthetic recovery checks](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml)
+![Python 3.11 · 3.14 in CI](https://img.shields.io/badge/Python-3.11_%C2%B7_3.14_in_CI-356484)
+![Bash · Zsh](https://img.shields.io/badge/shell-Bash_%C2%B7_Zsh-555)
+![No license file](https://img.shields.io/badge/license-none_added-lightgrey)
+
+[English](README.md) · 繁體中文
+
+[觀看示範](#demo) · [開始使用](#開始使用) · [定位與核驗](#定位與核驗) · [驗證範圍](#驗證範圍)
+
+</div>
+
+[Agent 入口](AGENTS.md) · [技能](SKILL.md)
 
 這份指南整理 agent 啟動、工具探索、終端輸入模式及任務中斷的恢復方法。先定位失敗層、保留原任務，再以實際操作核驗修復效果。
 
@@ -10,11 +25,18 @@
 
 ## 開始使用
 
-從 [lzhs1995/runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit) 取得完整目錄後，請 agent 閱讀 `AGENTS.md` 與 `SKILL.md`。Codex、Claude Code、Gemini CLI 及其他可讀 Markdown 的 agent 都由同一入口閱讀；客戶端自動探索行為仍須另外確認。本工具集沒有安裝器。
+從 [lzhs1995/runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit) 取得完整目錄後，請 agent 閱讀 `AGENTS.md` 與 `SKILL.md`。Codex、Claude Code、Gemini CLI 及其他可讀 Markdown 的 agent 都由同一入口閱讀；客戶端自動探索行為仍須另外確認。本工具集沒有安裝器。`SKILL.md` 裡的技能名稱是 `agent-toolchain-recovery`，不是倉庫名稱。
+
+> 請讀我的 runtime-recovery-kit 工作副本中的 AGENTS.md 和 SKILL.md。agent 當掉後我的終端機游標不見了：告訴我先查哪一層、用哪條命令，不要往其他 agent 的輸入框送任何東西。
 
 文件不限定平台；終端函式需要 Bash 或 Zsh 及相容的終端模擬器，手動命令使用 Bash，可選提示符 hook 使用 Zsh。觀測模組需要 POSIX Python 及符合原生鎖定契約的 Codex 版本，詳見[寫入鎖觀測](references/writer-observation.md)。這些腳本不適用於原生 Windows；macOS 簽名與原生應用仍需要另外的工具。
 
 ## 恢復終端輸入模式
+
+<a id="demo"></a>
+
+<a href="https://www.youtube.com/watch?v=S-13Qtys5m4"><img src="https://i.ytimg.com/vi/S-13Qtys5m4/maxresdefault.jpg" alt="觀看恢復示範" width="560"></a>
+<br><sub>游標消失時，怎樣驗證終端已復原？（1:24）· English / 繁體中文字幕</sub>
 
 [觀看恢復示範](https://www.youtube.com/watch?v=S-13Qtys5m4)，對照測試終端機在重設前後回報的游標與焦點事件模式，再查看套件診斷結果。
 
@@ -47,7 +69,7 @@ fi
 
 原函式與觀測模組逐位元組不變，沿用其 11 項合成測試及固定提交 CI 證據。新增兩個終端適配器只把函式載入路徑改為套件相對位置；獨立差量測試核對搬移目錄、非 TTY 靜默、命令錯誤、提示符 hook 去重及退出碼保留，詳見[測試邊界](references/validation.md)。測試僅使用管道與暫存目錄，不讀真實 history、不重設真實終端、不啟動客戶端、應用或模型。可在根目錄執行 `python3 -B -m unittest discover -s tests -v`。
 
-[GitHub Actions 工作流程](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml)在 Linux／macOS 及 Python 3.11／3.14 執行合成測試。請由工作流程連結查看每筆提交的實際結果。
+[GitHub Actions 工作流程](https://github.com/lzhs1995/runtime-recovery-kit/actions/workflows/checks.yml)在 Linux／macOS 及 Python 3.11／3.14 執行合成測試。請由工作流程連結查看每筆提交的實際結果。2026-12-05 在 `41f9106` 本機執行，Python 測試 75 項、Node 合成測試 12 項，全部通過。
 
 不宣稱所有 agent 或原生平台都已實測。原模組沒有授權宣告；本工具集不新增授權條款，也不散布第三方二進位。
 
@@ -62,3 +84,10 @@ fi
 ## DSH 終端適配器
 
 可選的 [DSH 適配器](references/dsh-adapter.md)啟動明確設定的外部 DSH binary 與 profile，保留原同 session 事件、收尾及只核名稱的握手；Herdr 回報明確停用或提供私有 env 視圖。npm `0.2.1-rc.2` 與 wire `0.0.1` 是不同的靜態來源值，不是真實 initialize 回執。套件不附 SDK、模型／provider 設定或會話。新增 Node 合成測試由 `node --test tests/test_herdr_dsh.mjs` 單獨執行。
+
+## 相關專案
+
+- [ccc](https://github.com/lzhs1995/ccc)：在同一個終端機裡接續停下的 Codex 或 Claude Code 工作階段。
+- [agent-ops-skills-public](https://github.com/lzhs1995/agent-ops-skills-public)：百度網盤傳輸驗證與有界的本機磁碟維護。
+- [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration)：macOS 終端裡 Codex 與 Claude Code 的證據綁定交接。
+- [cross-device-remote](https://github.com/lzhs1995/cross-device-remote)：讓 Mac 上的 agent 在 Windows 電腦執行已授權工作並取回經校驗的結果。
