@@ -22,6 +22,34 @@
 
 本工具集包含通用 Markdown 文件、終端恢復函式與適配器、Codex 寫入鎖觀測、套件診斷、明確布局的客戶端管理器、啟動器、設定式派發器及 DSH 終端適配器。不包含 Codex、Herdr、DSH SDK、模型服務、私有設定或會話記錄；自動會話恢復不在這一版內。
 
+## 功能
+
+![三個終端畫面依序顯示游標隱藏與焦點回報開啟、重設後的模式回讀，以及缺少執行環境的診斷](assets/features.png)
+
+*圖 1. 截取自[已發布的示範影片](https://www.youtube.com/watch?v=S-13Qtys5m4)。虛擬顯示器上的獨立 xterm 執行公開提交 `906c1f1` 的終端重設函式與工具鏈診斷程式；此後 `main` 上的 `scripts/` 沒有改動。診斷使用合成設定，應用程式候選清單為空。*
+
+### 1. 確認故障的模式
+
+第一個畫面顯示 xterm 對兩項模式查詢的回應。模式 25 為 reset，表示游標隱藏；模式 1004 為 set，表示終端會回報焦點變化。這兩項讀值將問題定位到終端輸入模式。
+
+### 2. 核對重設結果
+
+執行函式後，xterm 回報模式 25 為 set、模式 1004 為 reset。重新讀取的前五個輸入字元為 `READY`。這三項觀察分別核對了游標設定、焦點回報設定，以及此終端收到的輸入。
+
+### 3. 診斷缺少的執行環境
+
+提供空的應用程式候選清單時，診斷程式回報 `NEEDS_REPAIR`，原因為 `OFFICIAL_CUA_RUNTIME_MISSING`。應用程式呼叫次數為零，診斷程式傳回結束碼 1。這個案例示範如何辨識缺少的先決條件。
+
+## 架構
+
+![終端模式重設、寫入鎖觀察、套件診斷、CLI 啟動及套件管理的獨立路徑](assets/architecture.png)
+
+*圖 2. 實線表示操作，虛線表示觀察結果。終端、作業系統與指定的 agent CLI 均位於本工具包之外。*
+
+- **終端與工作階段檢查。** Shell 函式將控制序列送到目前的終端。另一個寫入鎖觀察程式核對原討論串的歷史檔標頭和原生寫入鎖。閒置讀值只反映檢查當下；外部用戶端恢復工作階段時仍須取得寫入鎖。[終端整合](references/terminal-integration.md) · [寫入鎖觀察](references/writer-observation.md)
+- **診斷與啟動。** 診斷程式檢查明確指定的布局並回報讀值。一般啟動時，若標準輸入與輸出皆為 TTY，啟動器會呼叫指定的終端輔助程式，接著執行啟動診斷，最後以原參數執行指定的 CLI 並取代自身。即使啟動診斷失敗，CLI 仍可能繼續啟動。[啟動器](references/toolchain-launch.md)
+- **套件變更。** 用戶端管理程式先針對選取的操作建立計畫。套用時會核對計畫摘要、布局與操作項目，才執行套件變更。[用戶端管理](references/codex-client.md)
+
 ## 開始使用
 
 從 [lzhs1995/runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit) 取得完整目錄後，請 agent 閱讀 `AGENTS.md` 與 `SKILL.md`。Codex、Claude Code、Gemini CLI 及其他可讀 Markdown 的 agent 都由同一入口閱讀；客戶端自動探索行為仍須另外確認。本工具集沒有安裝器。`SKILL.md` 裡的技能名稱是 `agent-toolchain-recovery`，不是倉庫名稱。
@@ -86,7 +114,25 @@ fi
 
 ## 相關專案
 
-- [ccc](https://github.com/lzhs1995/ccc)：在同一個終端機裡接續停下的 Codex 或 Claude Code 工作階段。
-- [agent-ops-skills-public](https://github.com/lzhs1995/agent-ops-skills-public)：百度網盤傳輸驗證與有界的本機磁碟維護。
-- [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration)：macOS 終端裡 Codex 與 Claude Code 的證據綁定交接。
-- [cross-device-remote](https://github.com/lzhs1995/cross-device-remote)：讓 Mac 上的 agent 在 Windows 電腦執行已授權工作並取回經校驗的結果。
+![圖 3. Runtime Recovery Kit 檢查本機寫入鎖，另一個啟動器則可執行設定中指定的 Codex 用戶端。](assets/related-projects.png)
+
+核查於臺北時間 2026-12-09 02:05。GitHub 將本工具包及下列五個儲存庫均標示為非 fork。
+
+### 外部用戶端
+
+| 專案 | 用途 | 星標 | SPDX | `main` 最近提交（UTC） |
+| --- | --- | ---: | --- | --- |
+| [openai/codex](https://github.com/openai/codex) | Codex 負責選擇並恢復工作階段。本工具包可檢查該用戶端的本機狀態，也可啟動另行安裝的執行檔。 [原始碼](https://github.com/openai/codex/blob/0078bdfe14582e0648eafc0fdf27b0d968d5cfb1/codex-rs/cli/src/main.rs#L2679-L2687) | 137,644 | Apache-2.0 | [2026-12-08 17:36:39](https://github.com/openai/codex/commit/0078bdfe14582e0648eafc0fdf27b0d968d5cfb1) |
+
+**相同點。** 兩者都會使用既有 Codex 執行緒的識別碼。 **不同點。** Codex 恢復所選的工作階段。本工具包檢查原始歷史與寫入鎖，另由啟動器執行本機設定指定的用戶端。單獨檢查寫入鎖不會啟動 agent。 [鎖定檢查](https://github.com/lzhs1995/runtime-recovery-kit/blob/7911727fb68884fd94eae4c3ab23fb36ac6f272e/scripts/resume_check.py#L38-L64) · [啟動器](https://github.com/lzhs1995/runtime-recovery-kit/blob/7911727fb68884fd94eae4c3ab23fb36ac6f272e/scripts/toolchain_launch.py#L60-L65)
+
+本次文件更新未複製 Codex 的原始碼。
+
+### 同一維護者的相關工具
+
+| 專案 | 用途 | 星標 | SPDX | `main` 最近提交（UTC） |
+| --- | --- | ---: | --- | --- |
+| [ccc](https://github.com/lzhs1995/ccc) | 在原終端繼續執行停住的 Codex 或 Claude Code 工作階段。 [原始碼](https://github.com/lzhs1995/ccc/blob/719b3ca9f5be710c4f3ab915fda2f9a99b46352b/cmux_codex_watch.py#L4654-L4661) | 0 | MIT | [2026-12-01 09:21:16](https://github.com/lzhs1995/ccc/commit/719b3ca9f5be710c4f3ab915fda2f9a99b46352b) |
+| [agent-ops-skills-public](https://github.com/lzhs1995/agent-ops-skills-public) | 核驗百度網盤傳輸，並預覽本機磁碟維護工作。 [原始碼](https://github.com/lzhs1995/agent-ops-skills-public/blob/f80dd10d6fe0bec9664c2c44601f9c313c134e1d/agentops/netdisk.py#L526-L529) | 0 | 未標示 | [2026-12-08 17:52:57](https://github.com/lzhs1995/agent-ops-skills-public/commit/f80dd10d6fe0bec9664c2c44601f9c313c134e1d) |
+| [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) | 協調 agent 工作階段之間的分工、交接與交付證據。 [原始碼](https://github.com/lzhs1995/multi-agent-collaboration/blob/992b4482785d07379706237338619053c01349d7/scripts/collaboration_profile.py#L40-L49) | 0 | MIT | [2026-12-08 12:59:46](https://github.com/lzhs1995/multi-agent-collaboration/commit/992b4482785d07379706237338619053c01349d7) |
+| [cross-device-remote](https://github.com/lzhs1995/cross-device-remote) | 從 Mac 將已授權的工作送往 Windows，再取回結果核驗。 [原始碼](https://github.com/lzhs1995/cross-device-remote/blob/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f/scripts/wbagent.py#L396-L407) | 0 | MIT | [2026-12-05 20:52:36](https://github.com/lzhs1995/cross-device-remote/commit/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f) |

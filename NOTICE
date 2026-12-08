@@ -1,0 +1,10 @@
+Runtime Recovery Kit
+
+Figure 1 uses frames from this project's published demonstration:
+https://www.youtube.com/watch?v=S-13Qtys5m4
+The recording used an isolated xterm and synthetic doctor configuration.
+Figures 2 and 3 were drawn for this documentation.
+
+The documentation references OpenAI Codex, an external CLI published
+under the Apache License, Version 2.0: https://github.com/openai/codex
+No upstream Codex source code was incorporated in this documentation change.

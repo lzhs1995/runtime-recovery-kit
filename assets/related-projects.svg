@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="388" viewBox="0 0 1160 388" role="img" aria-labelledby="title desc">
+  <title id="title">Where Codex thread recovery happens</title>
+  <desc id="desc">Runtime Recovery Kit observes the local writer lock. Its separate launcher can execute the configured Codex CLI. Codex owns and resumes the thread.</desc>
+  <style>
+    text {font-family:Helvetica,Arial,sans-serif;fill:#213640}
+    .title {font-size:31px;font-weight:bold}
+    .heading {font-size:24px;font-weight:bold}
+    .role {font-size:17px;font-weight:bold;fill:#28594f}
+    .detail {font-size:18px}
+  </style>
+  <rect width="1160" height="388" fill="white"/>
+  <text class="title" x="31" y="49">Where Codex thread recovery happens</text>
+  <rect x="31" y="80" width="445" height="150" rx="6" fill="#ecf4f0" stroke="#8eb4a6"/>
+  <text class="role" x="52" y="113">This repository</text>
+  <text class="heading" x="52" y="150">Runtime Recovery Kit</text>
+  <text class="detail" x="52" y="182">The observer checks a local thread's writer lock.</text>
+  <text class="detail" x="52" y="208">The launcher starts a configured executable.</text>
+  <path d="M488 161h177m-13-9 13 9-13 9" fill="none" stroke="#357369" stroke-width="3" stroke-linejoin="round"/>
+  <text class="detail" x="578" y="142" text-anchor="middle">configured CLI</text>
+  <rect x="686" y="80" width="443" height="150" rx="6" fill="#edf2f7" stroke="#9ab4c9"/>
+  <text class="role" x="707" y="113">External client</text>
+  <text class="heading" x="707" y="150">openai/codex</text>
+  <text class="detail" x="707" y="182">Selects an existing session for resume</text>
+  <text class="detail" x="707" y="208">and manages the thread's execution.</text>
+  <line x1="31" y1="263" x2="1129" y2="263" stroke="#c5d4d9"/>
+  <text class="heading" x="31" y="306">Projects from the same maintainer</text>
+  <text class="detail" x="31" y="347">Session continuation, storage checks, agent handoffs and cross-device execution are separate tools.</text>
+</svg>

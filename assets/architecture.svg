@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="816" viewBox="0 0 1200 816" role="img" aria-labelledby="title desc">
+  <title id="title">How the recovery scripts interact with the host</title>
+  <desc id="desc">Five repository entry points connect independently to the current terminal, original session files, macOS, the caller-selected CLI and the local package installation. Solid arrows show calls or actions. Dashed arrows show returned observations.</desc>
+  <defs>
+    <marker id="tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#354e52"/></marker>
+  </defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#17322e}
+    .title{font-weight:700;font-size:34px}.sub{font-size:19px;fill:#435a57}
+    .head{font-weight:700;font-size:22px}.file{font-family:Menlo,monospace;font-size:21px;font-weight:700}
+    .body{font-size:18px}.verb{font-size:15px;font-weight:700;fill:#344f54}
+    .call,.result{fill:none;stroke:#354e52;stroke-width:2.2;marker-end:url(#tip)}
+    .result{stroke-dasharray:6 5}.in{fill:#e9f3ee;stroke:#8aafa1}.out{fill:#edf2f8;stroke:#96abbd}
+  </style>
+  <rect width="1200" height="816" fill="#f5f8f5"/>
+  <text x="38" y="51" class="title">How the recovery scripts interact with the host</text>
+  <text x="39" y="82" class="sub">Choose an entry point by symptom. Only the launcher combines startup checks with a CLI handoff.</text>
+  <rect x="30" y="108" width="564" height="614" rx="6" fill="#fff" stroke="#bccbc5"/>
+  <rect x="736" y="108" width="434" height="614" rx="6" fill="#fff" stroke="#bcc8d0"/>
+  <text x="48" y="145" class="head">Inside the repository</text>
+  <text x="754" y="145" class="head">External host resources and programs</text>
+
+  <rect x="47" y="170" width="529" height="88" rx="4" class="in"/>
+  <text x="63" y="203" class="file">terminal_modes.sh</text>
+  <text x="63" y="233" class="body">Emit the terminal control sequences.</text>
+  <rect x="754" y="170" width="398" height="88" rx="4" class="out"/>
+  <text x="770" y="203" class="head">Current terminal</text>
+  <text x="770" y="233" class="body">Cursor, focus, mouse, paste and keys</text>
+  <text x="665" y="204" text-anchor="middle" class="verb">write bytes</text>
+  <path class="call" d="M577 219H752"/>
+
+  <rect x="47" y="274" width="529" height="88" rx="4" class="in"/>
+  <text x="63" y="307" class="file">resume_check.py</text>
+  <text x="63" y="337" class="body">Check the original thread with nonblocking shared locks.</text>
+  <rect x="754" y="274" width="398" height="88" rx="4" class="out"/>
+  <text x="770" y="307" class="head">Codex session files</text>
+  <text x="770" y="337" class="body">History header and native writer locks</text>
+  <text x="665" y="299" text-anchor="middle" class="verb">inspect</text>
+  <path class="call" d="M577 312H752"/>
+  <path class="result" d="M753 329H578"/>
+  <text x="665" y="353" text-anchor="middle" class="verb">lock state</text>
+
+  <rect x="47" y="378" width="529" height="88" rx="4" class="in"/>
+  <text x="63" y="411" class="file">toolchain_doctor.py</text>
+  <text x="63" y="441" class="body">Check config, package, CLI and optional process IDs.</text>
+  <rect x="754" y="378" width="398" height="88" rx="4" class="out"/>
+  <text x="770" y="411" class="head">macOS and configured files</text>
+  <text x="770" y="441" class="body">Paths, signature tools and process metadata</text>
+  <text x="665" y="403" text-anchor="middle" class="verb">inspect</text>
+  <path class="call" d="M577 416H752"/>
+  <path class="result" d="M753 433H578"/>
+  <text x="665" y="457" text-anchor="middle" class="verb">observations</text>
+
+  <rect x="47" y="482" width="529" height="116" rx="4" class="in"/>
+  <text x="63" y="515" class="file">toolchain_launch.py</text>
+  <text x="63" y="545" class="body">Read the layout and run the terminal helper if both</text>
+  <text x="63" y="570" class="body">streams are TTYs. Run the startup doctor, then exec.</text>
+  <rect x="754" y="482" width="398" height="116" rx="4" class="out"/>
+  <text x="770" y="515" class="head">Caller-selected agent CLI</text>
+  <text x="770" y="545" class="body">Receives the original arguments and</text>
+  <text x="770" y="570" class="body">replaces the launcher process.</text>
+  <text x="665" y="533" text-anchor="middle" class="verb">normal launch</text>
+  <path class="call" d="M577 551H752"/>
+
+  <rect x="47" y="614" width="529" height="88" rx="4" class="in"/>
+  <text x="63" y="647" class="file">codex_client.py</text>
+  <text x="63" y="677" class="body">Bind the layout and action to a plan. Verify SHA256 on apply.</text>
+  <rect x="754" y="614" width="398" height="88" rx="4" class="out"/>
+  <text x="770" y="647" class="head">Local package installation</text>
+  <text x="770" y="677" class="body">Selected package, aliases and switch receipts</text>
+  <text x="665" y="650" text-anchor="middle" class="verb">adopt or update</text>
+  <path class="call" d="M577 667H752"/>
+
+  <path class="call" d="M40 768H90"/><text x="103" y="774" class="body">Call or action</text>
+  <path class="result" d="M271 768H321"/><text x="334" y="774" class="body">Observation returned to the script</text>
+</svg>
