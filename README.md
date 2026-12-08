@@ -26,7 +26,7 @@ This kit contains portable Markdown, terminal recovery functions and adapters, a
 
 ![Three terminal views show a hidden cursor and enabled focus reporting, the mode readback after reset, and a missing-runtime diagnostic](assets/features.png)
 
-*Figure 1. Frames from the [published demonstration](https://www.youtube.com/watch?v=S-13Qtys5m4). A dedicated xterm on a virtual display ran the public terminal reset function and the toolchain doctor at commit `906c1f1`. The doctor used a synthetic configuration with an empty application candidate list.*
+*Figure 1. Frames from the [published demonstration](https://www.youtube.com/watch?v=S-13Qtys5m4). A dedicated xterm on a virtual display ran the public terminal reset function and the toolchain doctor at commit `906c1f1`; `scripts/` is unchanged on `main` since that commit. The doctor used a synthetic configuration with an empty application candidate list.*
 
 ### 1. Inspect the fault
 
