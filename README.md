@@ -22,6 +22,34 @@ Practical recovery notes for agent startup, tool discovery, terminal input modes
 
 This kit contains portable Markdown, terminal recovery functions and adapters, a Codex writer-lock observer, package diagnostics, an explicit-layout client manager, startup launcher, configured dispatcher and DSH terminal adapter. It does not bundle Codex, Herdr, a DSH SDK, model providers, private configuration or session records. Automatic session recovery is outside this edition.
 
+## Features
+
+![Three terminal views show a hidden cursor and enabled focus reporting, the mode readback after reset, and a missing-runtime diagnostic](assets/features.png)
+
+*Figure 1. Frames from the [published demonstration](https://www.youtube.com/watch?v=S-13Qtys5m4). A dedicated xterm on a virtual display ran the public terminal reset function and the toolchain doctor at commit `906c1f1`. The doctor used a synthetic configuration with an empty application candidate list.*
+
+### 1. Inspect the fault
+
+The first panel shows xterm's answers to two mode queries. Mode 25 is reset, so the cursor is hidden. Mode 1004 is set, so the terminal reports focus changes. These observations identify a terminal input-mode problem.
+
+### 2. Verify the reset
+
+After the function runs, xterm reports mode 25 set and mode 1004 reset. The first five input characters read back as `READY`. Together these checks verify the cursor setting, the focus-reporting setting and the input observed in this terminal.
+
+### 3. Diagnose a missing runtime
+
+Given zero application candidates, the doctor reports `NEEDS_REPAIR` with `OFFICIAL_CUA_RUNTIME_MISSING`. The application call count is zero and the doctor exits with code 1. This fixture demonstrates how to recognize the missing prerequisite.
+
+## Architecture
+
+![Independent routes for terminal mode recovery, writer-lock observation, package diagnosis, CLI startup and explicit package management](assets/architecture.png)
+
+*Figure 2. Solid arrows show actions. Dashed arrows show observations. The terminal, operating system and configured agent CLI are external to the kit.*
+
+- **Terminal and session checks.** The shell function writes its control sequences to the current terminal. The separate writer observer checks the original thread's history header and native writer lock. An idle result records the instant of the check; the external client must acquire its own lock when resuming. [Terminal integration](references/terminal-integration.md) · [Writer observation](references/writer-observation.md)
+- **Diagnosis and launch.** The doctor checks an explicit layout and reports what it found. On ordinary startup the launcher runs the configured terminal helper when both streams are TTYs, runs the startup doctor, then replaces itself with the specified CLI using the original arguments. Startup diagnosis can fail while launch still proceeds. [Launcher](references/toolchain-launch.md)
+- **Package changes.** The client manager builds a plan for the selected package action. Its apply path validates the plan digest, layout and action before changing the package. [Client management](references/codex-client.md)
+
 ## Start
 
 Get the complete repository from [lzhs1995/runtime-recovery-kit](https://github.com/lzhs1995/runtime-recovery-kit). Ask your agent to read `AGENTS.md` and `SKILL.md`; they link the same workflow for Codex, Claude Code, Gemini CLI and other Markdown-capable agents. Automatic discovery differs by client. There is no installer. The skill in `SKILL.md` is named `agent-toolchain-recovery`, not after the repository.
@@ -86,7 +114,25 @@ The optional [DSH adapter](references/dsh-adapter.md) starts an explicitly confi
 
 ## Related projects
 
-- [ccc](https://github.com/lzhs1995/ccc): continues stalled Codex or Claude Code sessions in the same terminal.
-- [agent-ops-skills-public](https://github.com/lzhs1995/agent-ops-skills-public): verified Baidu Netdisk transfers and bounded local disk maintenance.
-- [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration): evidence-bound handoffs between Codex and Claude Code in macOS terminals.
-- [cross-device-remote](https://github.com/lzhs1995/cross-device-remote): runs authorized work on a Windows PC from a Mac agent and brings back verified results.
+![Figure 3. Runtime Recovery Kit checks the local writer lock. A separate launcher can start the configured Codex client.](assets/related-projects.png)
+
+Checked on 2026-12-09 at 02:05 Taipei time. GitHub lists this kit and all five repositories below as non-forks.
+
+### External client
+
+| Project | Role | Stars | SPDX | Latest `main` commit (UTC) |
+| --- | --- | ---: | --- | --- |
+| [openai/codex](https://github.com/openai/codex) | Codex handles session selection and resumption. The kit can inspect the local state for that client and launch the separately installed executable. [Source](https://github.com/openai/codex/blob/0078bdfe14582e0648eafc0fdf27b0d968d5cfb1/codex-rs/cli/src/main.rs#L2679-L2687) | 137,644 | Apache-2.0 | [2026-12-08 17:36:39](https://github.com/openai/codex/commit/0078bdfe14582e0648eafc0fdf27b0d968d5cfb1) |
+
+**Shared task.** Both work with the identity of an existing Codex thread. **Different roles.** Codex resumes the selected session. The kit checks the original history and writer lock. Its separate launcher starts the executable named in the local layout. The lock check alone never launches an agent. [Lock check](https://github.com/lzhs1995/runtime-recovery-kit/blob/7911727fb68884fd94eae4c3ab23fb36ac6f272e/scripts/resume_check.py#L38-L64) · [Launcher](https://github.com/lzhs1995/runtime-recovery-kit/blob/7911727fb68884fd94eae4c3ab23fb36ac6f272e/scripts/toolchain_launch.py#L60-L65)
+
+This documentation update uses no Codex source code.
+
+### Related tools by the same maintainer
+
+| Project | Role | Stars | SPDX | Latest `main` commit (UTC) |
+| --- | --- | ---: | --- | --- |
+| [ccc](https://github.com/lzhs1995/ccc) | Continues a stalled Codex or Claude Code session in its original terminal. [Source](https://github.com/lzhs1995/ccc/blob/719b3ca9f5be710c4f3ab915fda2f9a99b46352b/cmux_codex_watch.py#L4654-L4661) | 0 | MIT | [2026-12-01 09:21:16](https://github.com/lzhs1995/ccc/commit/719b3ca9f5be710c4f3ab915fda2f9a99b46352b) |
+| [agent-ops-skills-public](https://github.com/lzhs1995/agent-ops-skills-public) | Checks Baidu Netdisk transfers and previews local disk maintenance. [Source](https://github.com/lzhs1995/agent-ops-skills-public/blob/f80dd10d6fe0bec9664c2c44601f9c313c134e1d/agentops/netdisk.py#L526-L529) | 0 | Unspecified | [2026-12-08 17:52:57](https://github.com/lzhs1995/agent-ops-skills-public/commit/f80dd10d6fe0bec9664c2c44601f9c313c134e1d) |
+| [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) | Coordinates assignments and evidence-based handoffs between agent sessions. [Source](https://github.com/lzhs1995/multi-agent-collaboration/blob/992b4482785d07379706237338619053c01349d7/scripts/collaboration_profile.py#L40-L49) | 0 | MIT | [2026-12-08 12:59:46](https://github.com/lzhs1995/multi-agent-collaboration/commit/992b4482785d07379706237338619053c01349d7) |
+| [cross-device-remote](https://github.com/lzhs1995/cross-device-remote) | Sends authorized work from a Mac to Windows and returns the result for verification. [Source](https://github.com/lzhs1995/cross-device-remote/blob/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f/scripts/wbagent.py#L396-L407) | 0 | MIT | [2026-12-05 20:52:36](https://github.com/lzhs1995/cross-device-remote/commit/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f) |
