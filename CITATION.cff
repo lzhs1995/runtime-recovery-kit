@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Runtime Recovery Kit"
+abstract: "Recovery notes and small tools for agent startup, tool discovery, terminal input modes and interrupted tasks: find the failed layer, keep the original task, verify the repair."
+authors:
+  - family-names: Lu
+    given-names: Ruipeng
+    alias: "盧瑞鵬"
+    affiliation: "Renmin University of China"
+repository-code: "https://github.com/lzhs1995/runtime-recovery-kit"
+url: "https://github.com/lzhs1995/runtime-recovery-kit"
+keywords:
+  - terminal recovery
+  - agent tools
+  - diagnostic software
+

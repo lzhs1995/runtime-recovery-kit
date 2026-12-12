@@ -12,7 +12,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Watch the demo](#demo) · [Start](#start) · [Diagnose and verify](#diagnose-and-verify) · [Verification](#verification)
+[Watch the demo](#demo) · [Start](#start) · [Diagnose and verify](#diagnose-and-verify) · [Verification](#verification) · [Changelog](#changelog) · [Citation](#citation) · [Star History](#star-history)
 
 </div>
 
@@ -112,6 +112,17 @@ The optional [startup launcher](references/toolchain-launch.md) runs the supplie
 
 The optional [DSH adapter](references/dsh-adapter.md) starts an explicitly configured external DSH binary and profile. It retains the original session events, shutdown behavior and name-only handshake; Herdr reporting is disabled or configured through a private env view. The source survey's npm `0.2.1-rc.2` and wire `0.0.1` are separate static observations, not a real initialize result. No SDK, model/provider configuration or session is bundled. Run its new Node fixtures separately with `node --test tests/test_herdr_dsh.mjs`.
 
+## Changelog
+
+| Date | Changes | Pull request |
+| --- | --- | --- |
+| 2026-12-09 | Added Features, Architecture and Related projects sections to the README. | [#4](https://github.com/lzhs1995/runtime-recovery-kit/pull/4) |
+| 2026-12-06 | Refreshed the README front page and verification counts. | [#3](https://github.com/lzhs1995/runtime-recovery-kit/pull/3) |
+| 2026-12-01 | Linked the project video in English and Traditional Chinese. | [#2](https://github.com/lzhs1995/runtime-recovery-kit/pull/2) |
+| 2026-11-10 | Corrected the bilingual CI validation status. | [#1](https://github.com/lzhs1995/runtime-recovery-kit/pull/1) |
+
+No tagged releases yet. Full history: [CHANGELOG.md](CHANGELOG.md) and [merged pull requests](https://github.com/lzhs1995/runtime-recovery-kit/pulls?q=is%3Apr+is%3Amerged).
+
 ## Related projects
 
 ![Figure 3. Runtime Recovery Kit checks the local writer lock. A separate launcher can start the configured Codex client.](assets/related-projects.png)
@@ -136,3 +147,25 @@ This documentation update uses no Codex source code.
 | [agent-ops-skills-public](https://github.com/lzhs1995/agent-ops-skills-public) | Checks Baidu Netdisk transfers and previews local disk maintenance. [Source](https://github.com/lzhs1995/agent-ops-skills-public/blob/f80dd10d6fe0bec9664c2c44601f9c313c134e1d/agentops/netdisk.py#L526-L529) | 0 | Unspecified | [2026-12-08 17:52:57](https://github.com/lzhs1995/agent-ops-skills-public/commit/f80dd10d6fe0bec9664c2c44601f9c313c134e1d) |
 | [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) | Coordinates assignments and evidence-based handoffs between agent sessions. [Source](https://github.com/lzhs1995/multi-agent-collaboration/blob/992b4482785d07379706237338619053c01349d7/scripts/collaboration_profile.py#L40-L49) | 0 | MIT | [2026-12-08 12:59:46](https://github.com/lzhs1995/multi-agent-collaboration/commit/992b4482785d07379706237338619053c01349d7) |
 | [cross-device-remote](https://github.com/lzhs1995/cross-device-remote) | Sends authorized work from a Mac to Windows and returns the result for verification. [Source](https://github.com/lzhs1995/cross-device-remote/blob/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f/scripts/wbagent.py#L396-L407) | 0 | MIT | [2026-12-05 20:52:36](https://github.com/lzhs1995/cross-device-remote/commit/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f) |
+
+## Citation
+
+If Runtime Recovery Kit contributes to published work, please cite it:
+
+```text
+Lu, R. Runtime Recovery Kit [Computer software]. https://github.com/lzhs1995/runtime-recovery-kit
+```
+
+```bibtex
+@software{Lu_Runtime_Recovery_Kit,
+author = {Lu, Ruipeng},
+title = {{Runtime Recovery Kit}},
+url = {https://github.com/lzhs1995/runtime-recovery-kit}
+}
+```
+
+GitHub's "Cite this repository" button in the sidebar produces the same APA and BibTeX entries from [CITATION.cff](CITATION.cff).
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/runtime-recovery-kit&type=Date)](https://star-history.com/#lzhs1995/runtime-recovery-kit&Date)
