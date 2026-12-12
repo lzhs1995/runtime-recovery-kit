@@ -12,7 +12,7 @@
 
 [English](README.md) · 繁體中文
 
-[觀看示範](#demo) · [開始使用](#開始使用) · [定位與核驗](#定位與核驗) · [驗證範圍](#驗證範圍)
+[觀看示範](#demo) · [開始使用](#開始使用) · [定位與核驗](#定位與核驗) · [驗證範圍](#驗證範圍) · [更新紀錄](#更新紀錄) · [引用](#引用) · [Star 歷史](#star-歷史)
 
 </div>
 
@@ -112,6 +112,17 @@ fi
 
 可選的 [DSH 適配器](references/dsh-adapter.md)啟動明確設定的外部 DSH binary 與 profile，保留原同 session 事件、收尾及只核名稱的握手；Herdr 回報明確停用或提供私有 env 視圖。npm `0.2.1-rc.2` 與 wire `0.0.1` 是不同的靜態來源值，不是真實 initialize 回執。套件不附 SDK、模型／provider 設定或會話。新增 Node 合成測試由 `node --test tests/test_herdr_dsh.mjs` 單獨執行。
 
+## 更新紀錄
+
+| 日期 | 改動 | 合併 PR |
+| --- | --- | --- |
+| 2026-12-09 | 在 README 新增功能、架構與相關專案章節。 | [#4](https://github.com/lzhs1995/runtime-recovery-kit/pull/4) |
+| 2026-12-06 | 更新 README 首頁與驗證數量。 | [#3](https://github.com/lzhs1995/runtime-recovery-kit/pull/3) |
+| 2026-12-01 | 在英文與繁體中文 README 連結專案影片。 | [#2](https://github.com/lzhs1995/runtime-recovery-kit/pull/2) |
+| 2026-11-10 | 修正雙語 CI 驗證狀態。 | [#1](https://github.com/lzhs1995/runtime-recovery-kit/pull/1) |
+
+目前尚無標記版本。完整紀錄見 [CHANGELOG.md](CHANGELOG.md) 與[已合併的 PR](https://github.com/lzhs1995/runtime-recovery-kit/pulls?q=is%3Apr+is%3Amerged)。
+
 ## 相關專案
 
 ![圖 3. Runtime Recovery Kit 檢查本機寫入鎖，另一個啟動器則可執行設定中指定的 Codex 用戶端。](assets/related-projects.png)
@@ -127,6 +138,28 @@ fi
 **相同點。** 兩者都會使用既有 Codex 執行緒的識別碼。 **不同點。** Codex 恢復所選的工作階段。本工具包檢查原始歷史與寫入鎖，另由啟動器執行本機設定指定的用戶端。單獨檢查寫入鎖不會啟動 agent。 [鎖定檢查](https://github.com/lzhs1995/runtime-recovery-kit/blob/7911727fb68884fd94eae4c3ab23fb36ac6f272e/scripts/resume_check.py#L38-L64) · [啟動器](https://github.com/lzhs1995/runtime-recovery-kit/blob/7911727fb68884fd94eae4c3ab23fb36ac6f272e/scripts/toolchain_launch.py#L60-L65)
 
 本次文件更新未複製 Codex 的原始碼。
+
+## 引用
+
+如果 Runtime Recovery Kit 對已發表的研究有幫助，請引用：
+
+```text
+Lu, R. Runtime Recovery Kit [Computer software]. https://github.com/lzhs1995/runtime-recovery-kit
+```
+
+```bibtex
+@software{Lu_Runtime_Recovery_Kit,
+author = {Lu, Ruipeng},
+title = {{Runtime Recovery Kit}},
+url = {https://github.com/lzhs1995/runtime-recovery-kit}
+}
+```
+
+GitHub 儲存庫側欄的「Cite this repository」按鈕會根據 [CITATION.cff](CITATION.cff) 給出相同的 APA 與 BibTeX 條目。
+
+## Star 歷史
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/runtime-recovery-kit&type=Date)](https://star-history.com/#lzhs1995/runtime-recovery-kit&Date)
 
 ### 同一維護者的相關工具
 
