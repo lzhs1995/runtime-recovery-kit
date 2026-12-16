@@ -139,6 +139,15 @@ fi
 
 本次文件更新未複製 Codex 的原始碼。
 
+### 同一維護者的相關工具
+
+| 專案 | 用途 | 星標 | SPDX | `main` 最近提交（UTC） |
+| --- | --- | ---: | --- | --- |
+| [ccc](https://github.com/lzhs1995/ccc) | 在原終端繼續執行停住的 Codex 或 Claude Code 工作階段。 [原始碼](https://github.com/lzhs1995/ccc/blob/719b3ca9f5be710c4f3ab915fda2f9a99b46352b/cmux_codex_watch.py#L4654-L4661) | 0 | MIT | [2026-12-01 09:21:16](https://github.com/lzhs1995/ccc/commit/719b3ca9f5be710c4f3ab915fda2f9a99b46352b) |
+| [agent-ops-skills-public](https://github.com/lzhs1995/agent-ops-skills-public) | 核驗百度網盤傳輸，並預覽本機磁碟維護工作。 [原始碼](https://github.com/lzhs1995/agent-ops-skills-public/blob/f80dd10d6fe0bec9664c2c44601f9c313c134e1d/agentops/netdisk.py#L526-L529) | 0 | 未標示 | [2026-12-08 17:52:57](https://github.com/lzhs1995/agent-ops-skills-public/commit/f80dd10d6fe0bec9664c2c44601f9c313c134e1d) |
+| [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) | 協調 agent 工作階段之間的分工、交接與交付證據。 [原始碼](https://github.com/lzhs1995/multi-agent-collaboration/blob/992b4482785d07379706237338619053c01349d7/scripts/collaboration_profile.py#L40-L49) | 0 | MIT | [2026-12-08 12:59:46](https://github.com/lzhs1995/multi-agent-collaboration/commit/992b4482785d07379706237338619053c01349d7) |
+| [cross-device-remote](https://github.com/lzhs1995/cross-device-remote) | 從 Mac 將已授權的工作送往 Windows，再取回結果核驗。 [原始碼](https://github.com/lzhs1995/cross-device-remote/blob/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f/scripts/wbagent.py#L396-L407) | 0 | MIT | [2026-12-05 20:52:36](https://github.com/lzhs1995/cross-device-remote/commit/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f) |
+
 ## 引用
 
 如果 Runtime Recovery Kit 對已發表的研究有幫助，請引用：
@@ -160,12 +169,3 @@ GitHub 儲存庫側欄的「Cite this repository」按鈕會根據 [CITATION.cff
 ## Star 歷史
 
 [![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/runtime-recovery-kit&type=Date)](https://star-history.com/#lzhs1995/runtime-recovery-kit&Date)
-
-### 同一維護者的相關工具
-
-| 專案 | 用途 | 星標 | SPDX | `main` 最近提交（UTC） |
-| --- | --- | ---: | --- | --- |
-| [ccc](https://github.com/lzhs1995/ccc) | 在原終端繼續執行停住的 Codex 或 Claude Code 工作階段。 [原始碼](https://github.com/lzhs1995/ccc/blob/719b3ca9f5be710c4f3ab915fda2f9a99b46352b/cmux_codex_watch.py#L4654-L4661) | 0 | MIT | [2026-12-01 09:21:16](https://github.com/lzhs1995/ccc/commit/719b3ca9f5be710c4f3ab915fda2f9a99b46352b) |
-| [agent-ops-skills-public](https://github.com/lzhs1995/agent-ops-skills-public) | 核驗百度網盤傳輸，並預覽本機磁碟維護工作。 [原始碼](https://github.com/lzhs1995/agent-ops-skills-public/blob/f80dd10d6fe0bec9664c2c44601f9c313c134e1d/agentops/netdisk.py#L526-L529) | 0 | 未標示 | [2026-12-08 17:52:57](https://github.com/lzhs1995/agent-ops-skills-public/commit/f80dd10d6fe0bec9664c2c44601f9c313c134e1d) |
-| [multi-agent-collaboration](https://github.com/lzhs1995/multi-agent-collaboration) | 協調 agent 工作階段之間的分工、交接與交付證據。 [原始碼](https://github.com/lzhs1995/multi-agent-collaboration/blob/992b4482785d07379706237338619053c01349d7/scripts/collaboration_profile.py#L40-L49) | 0 | MIT | [2026-12-08 12:59:46](https://github.com/lzhs1995/multi-agent-collaboration/commit/992b4482785d07379706237338619053c01349d7) |
-| [cross-device-remote](https://github.com/lzhs1995/cross-device-remote) | 從 Mac 將已授權的工作送往 Windows，再取回結果核驗。 [原始碼](https://github.com/lzhs1995/cross-device-remote/blob/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f/scripts/wbagent.py#L396-L407) | 0 | MIT | [2026-12-05 20:52:36](https://github.com/lzhs1995/cross-device-remote/commit/4b97b5f5c2cdf5bdb3a430cb8e046f08d7a5140f) |
